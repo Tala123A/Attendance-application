@@ -57,7 +57,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
     student["attendanceByDate"][dateKey] = value;
   }
 
-  /// ✅ ONLY CORRECT SAVE LOGIC
+
   Future<void> saveAttendance() async {
     if (!isClassDay(selectedDate)) return;
 
@@ -68,20 +68,20 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
       final bool present = getAttendance(s);
 
       if (!present) {
-        // ABSENT → decrement in Firestore directly
+
         await docRef.update({
           "attendanceByDate.$dateKey": false,
           "absences": FieldValue.increment(-1),
         });
       } else {
-        // PRESENT → only save attendance
+
         await docRef.update({
           "attendanceByDate.$dateKey": true,
         });
       }
     }
 
-    await fetchStudents(); // reload correct values
+    await fetchStudents();
 
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(content: Text("Attendance saved successfully")),

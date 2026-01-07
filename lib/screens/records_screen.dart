@@ -26,7 +26,7 @@ class _RecordsScreenState extends State<RecordsScreen> {
       ),
       body: Column(
         children: [
-          /// 📅 CALENDAR (ADDED)
+
           TableCalendar(
             focusedDay: selectedDate,
             firstDay: DateTime(2024),
@@ -41,7 +41,7 @@ class _RecordsScreenState extends State<RecordsScreen> {
             },
           ),
 
-          /// 📋 RECORDS LIST
+
           Expanded(
             child: ListView.builder(
               padding: const EdgeInsets.all(16),
@@ -69,7 +69,6 @@ class _RecordsScreenState extends State<RecordsScreen> {
                         ),
                         const SizedBox(height: 6),
 
-                        /// 🔹 STATUS FOR SELECTED DATE
                         if (statusForDay != null)
                           Chip(
                             label: Text(
