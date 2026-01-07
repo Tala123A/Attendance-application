@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:encrypted_shared_preferences/encrypted_shared_preferences.dart';
 import 'attendance_screen.dart';
+
 const String AUTH_KEY = "ATTENDANCE-2026";
 
 class LoginScreen extends StatefulWidget {
@@ -13,26 +13,6 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   final TextEditingController _usernameController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
-
-  final EncryptedSharedPreferences _prefs =
-  EncryptedSharedPreferences();
-
-  @override
-  void initState() {
-    super.initState();
-    _checkSavedKey();
-  }
-
-
-  Future<void> _checkSavedKey() async {
-    try {
-      final savedKey = await _prefs.getString('auth_key');
-      if (savedKey.isNotEmpty) {
-        _update(true);
-      }
-    } catch (_) {
-    }
-  }
 
   Future<void> _login() async {
     if (_passwordController.text.isEmpty) {
@@ -49,30 +29,13 @@ class _LoginScreenState extends State<LoginScreen> {
       return;
     }
 
-    try {
-      await _prefs.setString('auth_key', _passwordController.text);
-      _update(true);
-    } catch (_) {
-      _update(false);
-    }
-  }
+    _usernameController.clear();
+    _passwordController.clear();
 
-  void _update(bool success) {
-    if (!mounted) return;
-
-    if (success) {
-      _usernameController.clear();
-      _passwordController.clear();
-
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (_) => const AttendanceScreen()),
-      );
-    } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("Failed to save key")),
-      );
-    }
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (_) => const AttendanceScreen()),
+    );
   }
 
   @override
@@ -92,7 +55,8 @@ class _LoginScreenState extends State<LoginScreen> {
               padding: const EdgeInsets.all(24.0),
               child: Card(
                 shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(24)),
+                  borderRadius: BorderRadius.circular(24),
+                ),
                 elevation: 12,
                 child: Padding(
                   padding: const EdgeInsets.all(28.0),
@@ -156,7 +120,8 @@ class _LoginScreenState extends State<LoginScreen> {
                             padding:
                             const EdgeInsets.symmetric(vertical: 16),
                             shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(16)),
+                              borderRadius: BorderRadius.circular(16),
+                            ),
                             backgroundColor:
                             const Color(0xFF0288D1),
                           ),
